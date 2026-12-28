@@ -1,0 +1,21 @@
+#VRML_SIM R2025a utf8
+# template language: javascript
+
+PROTO SortingColor [
+  field SFString{"red", "yellow", "green", "blue"} color "red"
+]
+{
+  %<
+    const palette = {
+      red: '1 0 0',
+      yellow: '1 1 0',
+      green: '0 1 0',
+      blue: '0 0 1'
+    };
+  >%
+  PBRAppearance {
+    baseColor %<= palette[fields.color.value] >%
+    roughness 1
+    metalness 0
+  }
+}

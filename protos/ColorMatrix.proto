@@ -1,0 +1,39 @@
+#VRML_SIM R2025a utf8
+# template language: javascript
+
+EXTERNPROTO "SortingColor.proto"
+
+PROTO ColorMatrix [
+  field SFVec3f translation 0 0 0
+  field SFString{"red", "yellow", "green", "blue"} tile1 "yellow"
+  field SFString{"red", "yellow", "green", "blue"} tile2 "green"
+  field SFString{"red", "yellow", "green", "blue"} tile3 "red"
+  field SFString{"red", "yellow", "green", "blue"} tile4 "blue"
+  field SFString{"red", "yellow", "green", "blue"} tile5 "blue"
+  field SFString{"red", "yellow", "green", "blue"} tile6 "green"
+  field SFString{"red", "yellow", "green", "blue"} tile7 "yellow"
+  field SFString{"red", "yellow", "green", "blue"} tile8 "red"
+]
+{
+  Pose {
+    translation IS translation
+    children [
+      %< for (let i = 1; i <= 8; ++i) { >%
+        DEF MATRIX_%<= i >% Solid {
+          translation 0 %<= -(i - 1) * 0.25 >% 0
+          name "matrix tile %<= i >%"
+          children [
+            Shape {
+              appearance SortingColor {
+                color IS tile%<= i >%
+              }
+              geometry Plane {
+                size 0.20 0.20
+              }
+            }
+          ]
+        }
+      %< } >%
+    ]
+  }
+}
