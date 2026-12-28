@@ -79,10 +79,6 @@ class RobotController(Robot):
     def stop(self):
         self.set_motors_velocity(0, 0, 0, 0)
 
-    # -------------------------
-    # Arm movement
-    # -------------------------
-
     def move_arm(self, p1, p2, p3, p4, p5):
         positions = [p1, p2, p3, p4, p5]
 
@@ -92,9 +88,6 @@ class RobotController(Robot):
     def reset_arm(self):
         self.move_arm(0, 0, 0, 0, 0)
 
-    # -------------------------
-    # Gripper
-    # -------------------------
 
     def open_gripper(self):
         self.finger_left.setPosition(0.025)
@@ -104,9 +97,6 @@ class RobotController(Robot):
         self.finger_left.setPosition(0.0)
         self.finger_right.setPosition(0.0)
 
-    # -------------------------
-    # Timing
-    # -------------------------
 
     def wait(self, seconds):
         steps = int(seconds * 1000 / self.timestep)
@@ -117,107 +107,7 @@ class RobotController(Robot):
 
         return True
 
-    # -------------------------
-    # Tests
-    # -------------------------
-
-    def test_base(self):
-        print("Forward")
-        self.move_forward(3.0)
-        if not self.wait(2):
-            return
-        self.stop()
-        if not self.wait(1):
-            return
-
-        print("Backward")
-        self.move_backward(3.0)
-        if not self.wait(2):
-            return
-        self.stop()
-        if not self.wait(1):
-            return
-
-        print("Strafe left")
-        self.move_left(3.0)
-        if not self.wait(2):
-            return
-        self.stop()
-        if not self.wait(1):
-            return
-
-        print("Strafe right")
-        self.move_right(3.0)
-        if not self.wait(2):
-            return
-        self.stop()
-        if not self.wait(1):
-            return
-
-        print("Rotate clockwise")
-        self.turn_cw(3.0)
-        if not self.wait(2):
-            return
-        self.stop()
-        if not self.wait(1):
-            return
-
-        print("Rotate counterclockwise")
-        self.turn_ccw(3.0)
-        if not self.wait(2):
-            return
-        self.stop()
-
-    def test_arm(self):
-        print("Arm position 1")
-        self.move_arm(0, 0.5, 0, 0, 0)
-        if not self.wait(2):
-            return
-
-        print("Arm position 2")
-        self.move_arm(0, 0.5, 0.5, 0, 0)
-        if not self.wait(2):
-            return
-
-        print("Arm position 3")
-        self.move_arm(0, 0.5, 0.5, 0.5, 0)
-        if not self.wait(2):
-            return
-
-        print("Arm position 4")
-        self.move_arm(0, 0.5, 0.5, 0.5, 1.0)
-        if not self.wait(2):
-            return
-
-        print("Reset arm")
-        self.reset_arm()
-        self.wait(2)
-
-    def test_gripper(self):
-        print("Opening gripper")
-        self.open_gripper()
-        if not self.wait(2):
-            return
-
-        print("Closing gripper")
-        self.close_gripper()
-        if not self.wait(2):
-            return
-
-        print("Opening gripper")
-        self.open_gripper()
-        self.wait(2)
-
-    # -------------------------
-    # Main
-    # -------------------------
-
     def run(self):
-        # Uncomment the tests you want to execute.
-
-        # self.test_base()
-        # self.test_arm()
-        # self.test_gripper()
 
         self.stop()
 
