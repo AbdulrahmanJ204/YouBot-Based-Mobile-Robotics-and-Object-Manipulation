@@ -1,10 +1,23 @@
-#VRML_SIM R2025a utf8
+#VRML_SIM R2027a utf8
 
-EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/kuka/youbot/protos/Youbot.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/robots/kuka/youbot/protos/Youbot.proto"
+
+EXTERNPROTO "../protos/ColorMatrix.proto"
+EXTERNPROTO "../protos/SortingColor.proto"
 
 WorldInfo {
+  info [
+    "Edit COLOR_MATRIX in the Scene Tree. Select tile1 (top) through tile8 (bottom), choose red, yellow, green or blue, then save."
+    "The 8 x 5 m floor has two 20 m^2 halves. The 1.50 m square platform is 0.10 m high, with 3.25 m to either side wall."
+    "Tiles are 0.20 m squares with 0.05 m gaps. The four 0.30 m zones and four cubes share the same row heights."
+    "Cube side 0.03 -> 0.04 m for the tested grasp. Center Z 0.015 -> 0.020 m to rest on the floor."
+    "Cube X 2.95 -> 3.00 m for a common 0.50 m offset. Physics step 16 -> 4 ms for finer gripper contact."
+    "Face the target at a cross or gap center. Drive forward 0.09 m, reach 0.41 m, retract and reverse 0.09 m."
+    "Handover points are at X = +/-0.70 m, Y = 0. Robot2 works from X = +/-0.29 m and turns at the platform center."
+  ]
+  coordinateSystem "ENU"
   title "Sorting Arena"
-  basicTimeStep 16
+  basicTimeStep 4
   contactProperties [
     ContactProperties {
       material1 "InteriorWheelMat"
@@ -34,8 +47,8 @@ WorldInfo {
 }
 DEF TOP_DOWN Viewpoint {
   fieldOfView 0.95
-  orientation -0.4755315390633193 -0.27439171474909596 0.8358103506377039 4.040335706359737
-  position 3.5445876137374195 4.894258171482057 8.719581389103544
+  orientation -0.577350269 0.577350269 0.577350269 2.094395102
+  position 0 0 10.8
   description "Whole arena from above"
   near 0.1
   ambientOcclusionRadius 0
@@ -175,146 +188,26 @@ DEF DIVIDER_SOUTH Solid {
   ]
   name "south magenta divider"
 }
-DEF MATRIX_1 Solid {
-  translation 3.5 1.5 0.001
-  children [
-    Shape {
-      appearance PBRAppearance {
-        baseColor 1 1 0
-        roughness 1
-        metalness 0
-      }
-      geometry Plane {
-        size 0.2 0.2
-      }
-    }
-  ]
-  name "matrix tile 1"
-}
-DEF MATRIX_2 Solid {
-  translation 3.5 1.25 0.001
-  children [
-    Shape {
-      appearance PBRAppearance {
-        baseColor 0 1 0
-        roughness 1
-        metalness 0
-      }
-      geometry Plane {
-        size 0.2 0.2
-      }
-    }
-  ]
-  name "matrix tile 2"
-}
-DEF MATRIX_3 Solid {
-  translation 3.5 1 0.001
-  children [
-    Shape {
-      appearance PBRAppearance {
-        baseColor 1 0 0
-        roughness 1
-        metalness 0
-      }
-      geometry Plane {
-        size 0.2 0.2
-      }
-    }
-  ]
-  name "matrix tile 3"
-}
-DEF MATRIX_4 Solid {
-  translation 3.5 0.75 0.001
-  children [
-    Shape {
-      appearance PBRAppearance {
-        baseColor 0 0 1
-        roughness 1
-        metalness 0
-      }
-      geometry Plane {
-        size 0.2 0.2
-      }
-    }
-  ]
-  name "matrix tile 4"
-}
-DEF MATRIX_5 Solid {
-  translation 3.5 0.5 0.001
-  children [
-    Shape {
-      appearance PBRAppearance {
-        baseColor 0 0 1
-        roughness 1
-        metalness 0
-      }
-      geometry Plane {
-        size 0.2 0.2
-      }
-    }
-  ]
-  name "matrix tile 5"
-}
-DEF MATRIX_6 Solid {
-  translation 3.5 0.25 0.001
-  children [
-    Shape {
-      appearance PBRAppearance {
-        baseColor 0 1 0
-        roughness 1
-        metalness 0
-      }
-      geometry Plane {
-        size 0.2 0.2
-      }
-    }
-  ]
-  name "matrix tile 6"
-}
-DEF MATRIX_7 Solid {
-  translation 3.5 0 0.001
-  children [
-    Shape {
-      appearance PBRAppearance {
-        baseColor 1 1 0
-        roughness 1
-        metalness 0
-      }
-      geometry Plane {
-        size 0.2 0.2
-      }
-    }
-  ]
-  name "matrix tile 7"
-}
-DEF MATRIX_8 Solid {
-  translation 3.5 -0.25 0.001
-  children [
-    Shape {
-      appearance PBRAppearance {
-        baseColor 1 0 0
-        roughness 1
-        metalness 0
-      }
-      geometry Plane {
-        size 0.2 0.2
-      }
-    }
-  ]
-  name "matrix tile 8"
+DEF COLOR_MATRIX ColorMatrix {
+  translation 3.5 1.50 0.001
+  tile1 "yellow"
+  tile2 "green"
+  tile3 "red"
+  tile4 "blue"
+  tile5 "blue"
+  tile6 "green"
+  tile7 "yellow"
+  tile8 "red"
 }
 DEF CUBE_YELLOW Solid {
-  translation 2.95 0.9 0.014994114005763337
-  rotation -0.7806336439462163 0.5051158872593169 0.3680612100962086 2.6863919479590804e-16
+  translation 3.0 0.9 0.020
   children [
     Shape {
-      appearance PBRAppearance {
-        baseColor 1 1 0
-        roughness 1
-        metalness 0
+      appearance SortingColor {
+        color "yellow"
       }
       geometry DEF YELLOW_CUBE_BOX Box {
-        size 0.03 0.03 0.03
+        size 0.04 0.04 0.04
       }
     }
   ]
@@ -324,21 +217,16 @@ DEF CUBE_YELLOW Solid {
     density -1
     mass 0.03
   }
-  linearVelocity 1.4754788253179026e-17 2.3216288878194915e-17 -9.006528855779655e-11
-  angularVelocity -3.083952846180992e-15 -7.709882115452477e-16 4.597724893739643e-16
 }
 DEF CUBE_RED Solid {
-  translation 2.95 0.4 0.014994114005763337
-  rotation -0.7806336439462163 0.5051158872593169 0.3680612100962086 2.6863919479590804e-16
+  translation 3.0 0.4 0.020
   children [
     Shape {
-      appearance PBRAppearance {
-        baseColor 1 0 0
-        roughness 1
-        metalness 0
+      appearance SortingColor {
+        color "red"
       }
       geometry DEF RED_CUBE_BOX Box {
-        size 0.03 0.03 0.03
+        size 0.04 0.04 0.04
       }
     }
   ]
@@ -348,21 +236,16 @@ DEF CUBE_RED Solid {
     density -1
     mass 0.03
   }
-  linearVelocity 1.4754788253179026e-17 2.3216288878194915e-17 -9.006528855779655e-11
-  angularVelocity -3.083952846180992e-15 -7.709882115452477e-16 4.597724893739643e-16
 }
 DEF CUBE_GREEN Solid {
-  translation 2.95 -0.1 0.014994114005763337
-  rotation -0.7369566834632102 0.6386957923347826 0.2212747874312622 2.510828314919498e-16
+  translation 3.0 -0.1 0.020
   children [
     Shape {
-      appearance PBRAppearance {
-        baseColor 0 1 0
-        roughness 1
-        metalness 0
+      appearance SortingColor {
+        color "green"
       }
       geometry DEF GREEN_CUBE_BOX Box {
-        size 0.03 0.03 0.03
+        size 0.04 0.04 0.04
       }
     }
   ]
@@ -372,21 +255,16 @@ DEF CUBE_GREEN Solid {
     density -1
     mass 0.03
   }
-  linearVelocity 3.7224794104528343e-17 -3.350461015966069e-18 -9.006531816383646e-11
-  angularVelocity 5.9164567891575885e-31 1.5419764230904948e-15 4.2280111485745844e-16
 }
 DEF CUBE_BLUE Solid {
-  translation 2.95 -0.6 0.014994114005763337
-  rotation -0.7806336439462163 0.5051158872593169 0.3680612100962086 2.6863919479590804e-16
+  translation 3.0 -0.6 0.020
   children [
     Shape {
-      appearance PBRAppearance {
-        baseColor 0 0 1
-        roughness 1
-        metalness 0
+      appearance SortingColor {
+        color "blue"
       }
       geometry DEF BLUE_CUBE_BOX Box {
-        size 0.03 0.03 0.03
+        size 0.04 0.04 0.04
       }
     }
   ]
@@ -396,17 +274,13 @@ DEF CUBE_BLUE Solid {
     density -1
     mass 0.03
   }
-  linearVelocity 1.4754788253179026e-17 2.3216288878194915e-17 -9.006528855779655e-11
-  angularVelocity -3.083952846180992e-15 -7.709882115452477e-16 4.597724893739643e-16
 }
 DEF ZONE_YELLOW Solid {
   translation -3 0.9 0.001
   children [
     Shape {
-      appearance PBRAppearance {
-        baseColor 1 1 0
-        roughness 1
-        metalness 0
+      appearance SortingColor {
+        color "yellow"
       }
       geometry Plane {
         size 0.3 0.3
@@ -419,10 +293,8 @@ DEF ZONE_RED Solid {
   translation -3 0.4 0.001
   children [
     Shape {
-      appearance PBRAppearance {
-        baseColor 1 0 0
-        roughness 1
-        metalness 0
+      appearance SortingColor {
+        color "red"
       }
       geometry Plane {
         size 0.3 0.3
@@ -435,10 +307,8 @@ DEF ZONE_GREEN Solid {
   translation -3 -0.1 0.001
   children [
     Shape {
-      appearance PBRAppearance {
-        baseColor 0 1 0
-        roughness 1
-        metalness 0
+      appearance SortingColor {
+        color "green"
       }
       geometry Plane {
         size 0.3 0.3
@@ -451,10 +321,8 @@ DEF ZONE_BLUE Solid {
   translation -3 -0.6 0.001
   children [
     Shape {
-      appearance PBRAppearance {
-        baseColor 0 0 1
-        roughness 1
-        metalness 0
+      appearance SortingColor {
+        color "blue"
       }
       geometry Plane {
         size 0.3 0.3
@@ -771,42 +639,14 @@ DEF GUIDE_LINES Solid {
   name "black guide lines"
 }
 DEF ROBOT_1 Youbot {
-  hidden position_0_0 3.178708412089691e-09
-  hidden position_0_1 3.175254447504963e-09
-  hidden position_0_2 -3.182537788859463e-09
-  hidden position_0_3 -3.1790187093950074e-09
-  hidden position_1_0 -1.1408124902810302e-06
-  hidden rotation_2 0 0 -1 1.14069337898522e-06
-  hidden position_2_0 -1.0702120850743666e-07
-  hidden rotation_3 0 1 0 1.0745380149674385e-07
-  hidden position_3_0 -1.6579404308298726e-07
-  hidden rotation_4 0 1 0 1.6593230851978133e-07
-  hidden position_4_0 -9.339817808040607e-11
-  hidden position_5_0 2.029862993926378e-11
-  hidden position_6_0 8.789008234388867e-13
-  hidden position_6_1 -8.83341724348251e-13
-  translation 3.500000256482669 2.049984854294969 0.10479277513868296
-  rotation 7.089832165190998e-05 7.334236784782749e-05 -0.9999999947971625 1.5707963338833921
+  translation 3.5 2.05 0.105
+  rotation 0 0 1 -1.570796327
   name "robot1"
   controller "<none>"
 }
 DEF ROBOT_2 Youbot {
-  hidden position_0_0 3.1787078268406305e-09
-  hidden position_0_1 3.175253020478657e-09
-  hidden position_0_2 -3.1825360125026236e-09
-  hidden position_0_3 -3.179017779026674e-09
-  hidden position_1_0 -1.1408124904461091e-06
-  hidden rotation_2 0 0 -1 1.14069337898522e-06
-  hidden position_2_0 -1.0702120967209794e-07
-  hidden rotation_3 0 0.9999999999999999 0 1.0745380149674385e-07
-  hidden position_3_0 -1.6579404390725318e-07
-  hidden rotation_4 0 1 0 1.6593230851978133e-07
-  hidden position_4_0 -9.339817808040607e-11
-  hidden position_5_0 2.029889049045369e-11
-  hidden position_6_0 8.789511304973094e-13
-  hidden position_6_1 -8.838985703537843e-13
-  translation 1.5145705030775777e-05 2.564826706000853e-07 0.204792775138683
-  rotation -0.016941789751566808 0.999856477512801 -1.1649345384033256e-05 0.00014426139488995151
+  translation 0 0 0.205
+  rotation 0 0 1 0
   name "robot2"
   controller "<none>"
 }
