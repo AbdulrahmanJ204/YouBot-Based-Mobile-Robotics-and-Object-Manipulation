@@ -1,0 +1,69 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/kuka/youbot/protos/Youbot.proto"
+
+WorldInfo {
+  contactProperties [
+    ContactProperties {
+      material1 "InteriorWheelMat"
+      coulombFriction [
+        0, 2, 0
+      ]
+      frictionRotation -0.785398 0
+      bounce 0
+      forceDependentSlip [
+        10, 0
+      ]
+    }
+    ContactProperties {
+      material1 "ExteriorWheelMat"
+      coulombFriction [
+        0, 2, 0
+      ]
+      frictionRotation 0.785398 0
+      bounce 0
+      forceDependentSlip [
+        10, 0
+      ]
+    }
+  ]
+}
+Viewpoint {
+  orientation -0.02521256847255754 0.9926827042520934 0.1180905375962337 0.42380933188110986
+  position -4.166685104530183 0.7482719833806337 1.643319743986426
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorSize 5 5
+}
+Youbot {
+  hidden position_0_0 49.29348446288988
+  hidden position_0_1 -49.29348417749093
+  hidden position_0_2 -49.293513233708616
+  hidden position_0_3 49.293512624144796
+  hidden position_1_0 -1.7680642836809918e-06
+  hidden rotation_2 0 0 1 1.976862424823881e-07
+  hidden position_2_0 1.865162115863048e-07
+  hidden rotation_3 0 -1 0 1.8611544365878105e-07
+  hidden position_3_0 3.2259785143171e-07
+  hidden rotation_4 0 -1 0 3.2236140449023185e-07
+  hidden position_4_0 -2.653865442830091e-09
+  hidden position_5_0 1.2105553931113195e-09
+  hidden position_6_0 0.02500000002447013
+  hidden position_6_1 0.024999999975550812
+  hidden translation_7 0 0.02500000002447013 0.09
+  hidden translation_8 0 -0.024999999975550812 0.09
+  hidden rotation_9 0 -1 0 0.971997994546813
+  hidden rotation_10 0 0.9999999999999999 0 0.9719982799457604
+  hidden rotation_11 0 1 0 0.971969223728076
+  hidden rotation_12 0 -1 0 0.9719698332918959
+  translation 0.0005060670264548732 -3.888276306387508e-05 0.09887518560230167
+  rotation -0.019218897513873488 0.9630390609804328 0.26867527054843987 0.004400192372190983
+  controller "yobot_controller"
+}
