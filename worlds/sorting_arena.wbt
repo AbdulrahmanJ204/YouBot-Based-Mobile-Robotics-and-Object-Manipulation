@@ -1,0 +1,804 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/kuka/youbot/protos/Youbot.proto"
+
+WorldInfo {
+  title "Sorting Arena"
+  coordinateSystem "ENU"
+  basicTimeStep 16
+  # Use the R2025a example's mecanum friction with stiffer wheel contact.
+  contactProperties [
+    ContactProperties {
+      material1 "InteriorWheelMat"
+      coulombFriction [ 0 2 0 ]
+      frictionRotation -0.785398 0
+      bounce 0
+      forceDependentSlip [ 10 0 ]
+      softCFM 0.00005
+    }
+    ContactProperties {
+      material1 "ExteriorWheelMat"
+      coulombFriction [ 0 2 0 ]
+      frictionRotation 0.785398 0
+      bounce 0
+      forceDependentSlip [ 10 0 ]
+      softCFM 0.00005
+    }
+  ]
+}
+
+DEF TOP_DOWN Viewpoint {
+  description "Whole arena from above"
+  orientation -0.577350269 0.577350269 0.577350269 2.094395102
+  position 0 0 10.8
+  fieldOfView 0.95
+  near 0.1
+  ambientOcclusionRadius 0
+  bloomThreshold -1
+}
+DEF ARENA_BACKGROUND Background {
+  skyColor [ 0.22 0.23 0.25 ]
+}
+DEF OVERHEAD_LIGHT DirectionalLight {
+  direction 0 0 -1
+  intensity 2.10
+  castShadows FALSE
+}
+DEF NORTHEAST_FILL DirectionalLight {
+  direction -0.6 -0.6 -0.52915
+  intensity 0.23
+  castShadows FALSE
+}
+DEF SOUTHWEST_FILL DirectionalLight {
+  direction 0.6 0.6 -0.52915
+  intensity 0.23
+  castShadows FALSE
+}
+
+# The floor's top face is z = 0. The perimeter walls sit just outside its edges.
+
+DEF ARENA_FLOOR Solid {
+  translation 0 0 -0.05
+  name "arena floor"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.94 0.93 0.89
+        roughness 1
+        metalness 0
+      }
+      geometry DEF FLOOR_BOX Box {
+        size 8 5 0.10
+      }
+    }
+  ]
+  boundingObject USE FLOOR_BOX
+}
+
+DEF WALL_NORTH Solid {
+  translation 0 2.53 0.075
+  name "north wall"
+  children [
+    Shape {
+      appearance DEF WALL_MAT PBRAppearance {
+        baseColor 0.63 0.65 0.68
+        roughness 1
+        metalness 0
+      }
+      geometry DEF NORTH_WALL_BOX Box {
+        size 8.12 0.06 0.15
+      }
+    }
+  ]
+  boundingObject USE NORTH_WALL_BOX
+}
+
+DEF WALL_SOUTH Solid {
+  translation 0 -2.53 0.075
+  name "south wall"
+  children [
+    Shape {
+      appearance USE WALL_MAT
+      geometry DEF SOUTH_WALL_BOX Box {
+        size 8.12 0.06 0.15
+      }
+    }
+  ]
+  boundingObject USE SOUTH_WALL_BOX
+}
+
+DEF WALL_EAST Solid {
+  translation 4.03 0 0.075
+  name "east wall"
+  children [
+    Shape {
+      appearance USE WALL_MAT
+      geometry DEF EAST_WALL_BOX Box {
+        size 0.06 5 0.15
+      }
+    }
+  ]
+  boundingObject USE EAST_WALL_BOX
+}
+
+DEF WALL_WEST Solid {
+  translation -4.03 0 0.075
+  name "west wall"
+  children [
+    Shape {
+      appearance USE WALL_MAT
+      geometry DEF WEST_WALL_BOX Box {
+        size 0.06 5 0.15
+      }
+    }
+  ]
+  boundingObject USE WEST_WALL_BOX
+}
+
+DEF PLATFORM Solid {
+  translation 0 0 0.05
+  name "raised platform"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.72 0.74 0.77
+        roughness 1
+        metalness 0
+      }
+      geometry DEF PLATFORM_BOX Box {
+        size 1.50 1.50 0.10
+      }
+    }
+  ]
+  boundingObject USE PLATFORM_BOX
+}
+
+# Divider halves end at y = +/-0.75, leaving the platform footprint clear.
+
+DEF DIVIDER_NORTH Solid {
+  translation 0 1.625 0.0005
+  name "north magenta divider"
+  children [
+    Shape {
+      appearance DEF DIVIDER_MAT PBRAppearance {
+        baseColor 1 0 1
+        roughness 1
+        metalness 0
+      }
+      geometry Plane {
+        size 0.04 1.75
+      }
+    }
+  ]
+}
+
+DEF DIVIDER_SOUTH Solid {
+  translation 0 -1.625 0.0005
+  name "south magenta divider"
+  children [
+    Shape {
+      appearance USE DIVIDER_MAT
+      geometry Plane {
+        size 0.04 1.75
+      }
+    }
+  ]
+}
+
+# Edit each matrix tile's baseColor independently.
+
+DEF MATRIX_1 Solid {
+  translation 3.5 1.50 0.001
+  name "matrix tile 1"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 1 0
+        roughness 1
+        metalness 0
+      }
+      geometry Plane {
+        size 0.20 0.20
+      }
+    }
+  ]
+}
+
+DEF MATRIX_2 Solid {
+  translation 3.5 1.25 0.001
+  name "matrix tile 2"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0 1 0
+        roughness 1
+        metalness 0
+      }
+      geometry Plane {
+        size 0.20 0.20
+      }
+    }
+  ]
+}
+
+DEF MATRIX_3 Solid {
+  translation 3.5 1.00 0.001
+  name "matrix tile 3"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 0 0
+        roughness 1
+        metalness 0
+      }
+      geometry Plane {
+        size 0.20 0.20
+      }
+    }
+  ]
+}
+
+DEF MATRIX_4 Solid {
+  translation 3.5 0.75 0.001
+  name "matrix tile 4"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0 0 1
+        roughness 1
+        metalness 0
+      }
+      geometry Plane {
+        size 0.20 0.20
+      }
+    }
+  ]
+}
+
+DEF MATRIX_5 Solid {
+  translation 3.5 0.50 0.001
+  name "matrix tile 5"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0 0 1
+        roughness 1
+        metalness 0
+      }
+      geometry Plane {
+        size 0.20 0.20
+      }
+    }
+  ]
+}
+
+DEF MATRIX_6 Solid {
+  translation 3.5 0.25 0.001
+  name "matrix tile 6"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0 1 0
+        roughness 1
+        metalness 0
+      }
+      geometry Plane {
+        size 0.20 0.20
+      }
+    }
+  ]
+}
+
+DEF MATRIX_7 Solid {
+  translation 3.5 0.00 0.001
+  name "matrix tile 7"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 1 0
+        roughness 1
+        metalness 0
+      }
+      geometry Plane {
+        size 0.20 0.20
+      }
+    }
+  ]
+}
+
+DEF MATRIX_8 Solid {
+  translation 3.5 -0.25 0.001
+  name "matrix tile 8"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 0 0
+        roughness 1
+        metalness 0
+      }
+      geometry Plane {
+        size 0.20 0.20
+      }
+    }
+  ]
+}
+
+DEF CUBE_YELLOW Solid {
+  translation 2.95 0.9 0.015
+  name "yellow cube"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 1 0
+        roughness 1
+        metalness 0
+      }
+      geometry DEF YELLOW_CUBE_BOX Box {
+        size 0.03 0.03 0.03
+      }
+    }
+  ]
+  boundingObject USE YELLOW_CUBE_BOX
+  physics Physics {
+    density -1
+    mass 0.03
+  }
+}
+
+DEF CUBE_RED Solid {
+  translation 2.95 0.4 0.015
+  name "red cube"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 0 0
+        roughness 1
+        metalness 0
+      }
+      geometry DEF RED_CUBE_BOX Box {
+        size 0.03 0.03 0.03
+      }
+    }
+  ]
+  boundingObject USE RED_CUBE_BOX
+  physics Physics {
+    density -1
+    mass 0.03
+  }
+}
+
+DEF CUBE_GREEN Solid {
+  translation 2.95 -0.1 0.015
+  name "green cube"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0 1 0
+        roughness 1
+        metalness 0
+      }
+      geometry DEF GREEN_CUBE_BOX Box {
+        size 0.03 0.03 0.03
+      }
+    }
+  ]
+  boundingObject USE GREEN_CUBE_BOX
+  physics Physics {
+    density -1
+    mass 0.03
+  }
+}
+
+DEF CUBE_BLUE Solid {
+  translation 2.95 -0.6 0.015
+  name "blue cube"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0 0 1
+        roughness 1
+        metalness 0
+      }
+      geometry DEF BLUE_CUBE_BOX Box {
+        size 0.03 0.03 0.03
+      }
+    }
+  ]
+  boundingObject USE BLUE_CUBE_BOX
+  physics Physics {
+    density -1
+    mass 0.03
+  }
+}
+
+DEF ZONE_YELLOW Solid {
+  translation -3.0 0.9 0.001
+  name "yellow target zone"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 1 0
+        roughness 1
+        metalness 0
+      }
+      geometry Plane {
+        size 0.30 0.30
+      }
+    }
+  ]
+}
+
+DEF ZONE_RED Solid {
+  translation -3.0 0.4 0.001
+  name "red target zone"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 0 0
+        roughness 1
+        metalness 0
+      }
+      geometry Plane {
+        size 0.30 0.30
+      }
+    }
+  ]
+}
+
+DEF ZONE_GREEN Solid {
+  translation -3.0 -0.1 0.001
+  name "green target zone"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0 1 0
+        roughness 1
+        metalness 0
+      }
+      geometry Plane {
+        size 0.30 0.30
+      }
+    }
+  ]
+}
+
+DEF ZONE_BLUE Solid {
+  translation -3.0 -0.6 0.001
+  name "blue target zone"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0 0 1
+        roughness 1
+        metalness 0
+      }
+      geometry Plane {
+        size 0.30 0.30
+      }
+    }
+  ]
+}
+
+# The rectangles meet edge-to-edge at turns and cross marks.
+# Leave both y = -0.20 to +0.20 stop gaps open.
+DEF GUIDE_LINES Solid {
+  translation 0 0 0.002
+  name "black guide lines"
+  children [
+    DEF P1_DOWN Pose {
+      translation 3.5 -1.115 0
+      children [
+        Shape {
+          appearance DEF GUIDE_MAT PBRAppearance {
+            baseColor 0 0 0
+            roughness 1
+            metalness 0
+          }
+          geometry Plane {
+            size 0.04 1.33
+          }
+        }
+      ]
+    }
+    DEF P1_WEST Pose {
+      translation 3.02 -1.8 0
+      children [
+        Shape {
+          appearance USE GUIDE_MAT
+          geometry Plane {
+            size 1.00 0.04
+          }
+        }
+      ]
+    }
+    DEF P2_NORTH Pose {
+      translation 2.5 -0.45 0
+      children [
+        Shape {
+          appearance USE GUIDE_MAT
+          geometry Plane {
+            size 0.04 2.74
+          }
+        }
+      ]
+    }
+    DEF P3_WEST Pose {
+      translation 1.83 -1.8 0
+      children [
+        Shape {
+          appearance USE GUIDE_MAT
+          geometry Plane {
+            size 1.30 0.04
+          }
+        }
+      ]
+    }
+    DEF P3_NORTH Pose {
+      translation 1.2 -0.99 0
+      children [
+        Shape {
+          appearance USE GUIDE_MAT
+          geometry Plane {
+            size 0.04 1.58
+          }
+        }
+      ]
+    }
+    DEF P4_EAST_LEG Pose {
+      translation 1.2 0.79 0
+      children [
+        Shape {
+          appearance USE GUIDE_MAT
+          geometry Plane {
+            size 0.04 1.18
+          }
+        }
+      ]
+    }
+    DEF P4_WEST Pose {
+      translation 0 1.4 0
+      children [
+        Shape {
+          appearance USE GUIDE_MAT
+          geometry Plane {
+            size 2.44 0.04
+          }
+        }
+      ]
+    }
+    DEF P4_WEST_LEG Pose {
+      translation -1.2 0.79 0
+      children [
+        Shape {
+          appearance USE GUIDE_MAT
+          geometry Plane {
+            size 0.04 1.18
+          }
+        }
+      ]
+    }
+    DEF P5_EAST_LEG Pose {
+      translation -1.2 -0.99 0
+      children [
+        Shape {
+          appearance USE GUIDE_MAT
+          geometry Plane {
+            size 0.04 1.58
+          }
+        }
+      ]
+    }
+    DEF P5_WEST Pose {
+      translation -1.83 -1.8 0
+      children [
+        Shape {
+          appearance USE GUIDE_MAT
+          geometry Plane {
+            size 1.30 0.04
+          }
+        }
+      ]
+    }
+    DEF P5_WEST_LEG Pose {
+      translation -2.5 -0.45 0
+      children [
+        Shape {
+          appearance USE GUIDE_MAT
+          geometry Plane {
+            size 0.04 2.74
+          }
+        }
+      ]
+    }
+    DEF P2_CROSS_1_WEST Pose {
+      translation 2.44 0.9 0
+      children [
+        Shape {
+          appearance USE GUIDE_MAT
+          geometry Plane {
+            size 0.08 0.04
+          }
+        }
+      ]
+    }
+    DEF P2_CROSS_1_EAST Pose {
+      translation 2.56 0.9 0
+      children [
+        Shape {
+          appearance USE GUIDE_MAT
+          geometry Plane {
+            size 0.08 0.04
+          }
+        }
+      ]
+    }
+    DEF P2_CROSS_2_WEST Pose {
+      translation 2.44 0.4 0
+      children [
+        Shape {
+          appearance USE GUIDE_MAT
+          geometry Plane {
+            size 0.08 0.04
+          }
+        }
+      ]
+    }
+    DEF P2_CROSS_2_EAST Pose {
+      translation 2.56 0.4 0
+      children [
+        Shape {
+          appearance USE GUIDE_MAT
+          geometry Plane {
+            size 0.08 0.04
+          }
+        }
+      ]
+    }
+    DEF P2_CROSS_3_WEST Pose {
+      translation 2.44 -0.1 0
+      children [
+        Shape {
+          appearance USE GUIDE_MAT
+          geometry Plane {
+            size 0.08 0.04
+          }
+        }
+      ]
+    }
+    DEF P2_CROSS_3_EAST Pose {
+      translation 2.56 -0.1 0
+      children [
+        Shape {
+          appearance USE GUIDE_MAT
+          geometry Plane {
+            size 0.08 0.04
+          }
+        }
+      ]
+    }
+    DEF P2_CROSS_4_WEST Pose {
+      translation 2.44 -0.6 0
+      children [
+        Shape {
+          appearance USE GUIDE_MAT
+          geometry Plane {
+            size 0.08 0.04
+          }
+        }
+      ]
+    }
+    DEF P2_CROSS_4_EAST Pose {
+      translation 2.56 -0.6 0
+      children [
+        Shape {
+          appearance USE GUIDE_MAT
+          geometry Plane {
+            size 0.08 0.04
+          }
+        }
+      ]
+    }
+    DEF P5_CROSS_1_WEST Pose {
+      translation -2.56 0.9 0
+      children [
+        Shape {
+          appearance USE GUIDE_MAT
+          geometry Plane {
+            size 0.08 0.04
+          }
+        }
+      ]
+    }
+    DEF P5_CROSS_1_EAST Pose {
+      translation -2.44 0.9 0
+      children [
+        Shape {
+          appearance USE GUIDE_MAT
+          geometry Plane {
+            size 0.08 0.04
+          }
+        }
+      ]
+    }
+    DEF P5_CROSS_2_WEST Pose {
+      translation -2.56 0.4 0
+      children [
+        Shape {
+          appearance USE GUIDE_MAT
+          geometry Plane {
+            size 0.08 0.04
+          }
+        }
+      ]
+    }
+    DEF P5_CROSS_2_EAST Pose {
+      translation -2.44 0.4 0
+      children [
+        Shape {
+          appearance USE GUIDE_MAT
+          geometry Plane {
+            size 0.08 0.04
+          }
+        }
+      ]
+    }
+    DEF P5_CROSS_3_WEST Pose {
+      translation -2.56 -0.1 0
+      children [
+        Shape {
+          appearance USE GUIDE_MAT
+          geometry Plane {
+            size 0.08 0.04
+          }
+        }
+      ]
+    }
+    DEF P5_CROSS_3_EAST Pose {
+      translation -2.44 -0.1 0
+      children [
+        Shape {
+          appearance USE GUIDE_MAT
+          geometry Plane {
+            size 0.08 0.04
+          }
+        }
+      ]
+    }
+    DEF P5_CROSS_4_WEST Pose {
+      translation -2.56 -0.6 0
+      children [
+        Shape {
+          appearance USE GUIDE_MAT
+          geometry Plane {
+            size 0.08 0.04
+          }
+        }
+      ]
+    }
+    DEF P5_CROSS_4_EAST Pose {
+      translation -2.44 -0.6 0
+      children [
+        Shape {
+          appearance USE GUIDE_MAT
+          geometry Plane {
+            size 0.08 0.04
+          }
+        }
+      ]
+    }
+  ]
+}
+
+# Wheel centers are 0.055 m below the robot origin and their radius is 0.050 m.
+DEF ROBOT_1 Youbot {
+  translation 3.5 2.05 0.105
+  rotation 0 0 1 -1.570796327
+  name "robot1"
+  controller "<none>"
+}
+DEF ROBOT_2 Youbot {
+  translation 0 0 0.205
+  rotation 0 0 1 0
+  name "robot2"
+  controller "<none>"
+}
