@@ -542,6 +542,7 @@ DEF ROBOT_1 Youbot {
   rotation -1.8238170056637995e-05 1.781430613476781e-05 0.9999999996750099 1.5707963256684365
   name "robot1"
   controller "<none>"
+  supervisor TRUE
   bodySlot [
     Camera {
       translation 0 0.15 -0.095
@@ -596,22 +597,41 @@ DEF ROBOT_1 Youbot {
   ]
 }
 DEF ROBOT_2 Youbot {
-  hidden position_0_0 2.1207789042500596e-09
-  hidden position_0_1 -2.1207399328703673e-09
-  hidden position_0_2 -2.121426589951625e-09
-  hidden position_0_3 -2.1206943866115054e-09
-  hidden position_1_0 2.840278482582583e-07
-  hidden rotation_2 0 0 1 2.8429603618888453e-07
-  hidden position_2_0 -2.6755083184438023e-08
-  hidden rotation_3 0 1 0 2.9802322387695313e-08
-  hidden position_3_0 -4.1264176061087574e-08
-  hidden rotation_4 0 1 0 4.2146848510894035e-08
-  hidden position_4_0 -2.3367974222310295e-11
-  hidden position_5_0 -1.2325027739931405e-12
-  hidden position_6_0 1.1329341192499868e-13
-  hidden position_6_1 -1.1416077363449508e-13
   translation -4.440363405487638e-08 3.7859316763186324e-06 0.2049481938442238
   rotation -1.823817005665e-05 1.7814306134764154e-05 0.9999999996750099 1.5707963256684414
   name "robot2"
   controller "<none>"
+  supervisor TRUE
+  bodySlot [
+    Camera {
+      translation 0.03 0 -0.095
+      rotation 0 1 0 1.57079632679
+      name "platform_line_sensor_front"
+      fieldOfView 0.8
+      width 8
+      height 8
+      near 0.001
+      far 0.03
+    }
+    Camera {
+      translation 0 0 -0.095
+      rotation 0 1 0 1.57079632679
+      name "platform_line_sensor_center"
+      fieldOfView 0.8
+      width 8
+      height 8
+      near 0.001
+      far 0.03
+    }
+    Camera {
+      translation -0.03 0 -0.095
+      rotation 0 1 0 1.57079632679
+      name "platform_line_sensor_rear"
+      fieldOfView 0.8
+      width 8
+      height 8
+      near 0.001
+      far 0.03
+    }
+  ]
 }
