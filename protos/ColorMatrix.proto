@@ -20,7 +20,7 @@ PROTO ColorMatrix [
     children [
       %< for (let i = 1; i <= 8; ++i) { >%
         DEF MATRIX_%<= i >% Solid {
-          translation 0 %<= -(i - 1) * 0.25 >% 0
+          translation 0 %<= (i - 1) * 0.23 >% 0
           name "matrix tile %<= i >%"
           children [
             Shape {
@@ -28,7 +28,7 @@ PROTO ColorMatrix [
                 color IS tile%<= i >%
               }
               geometry Plane {
-                size 0.20 0.20
+                size 0.18 0.18
               }
             }
           ]
