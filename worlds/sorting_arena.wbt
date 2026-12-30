@@ -198,14 +198,14 @@ DEF COLOR_MATRIX ColorMatrix {
   translation -3.25 -1.1 0.001
 }
 DEF CUBE_YELLOW Solid {
-  translation -2.7 1.7 0.02
+  translation -2.7 1.7 0.025
   children [
     Shape {
       appearance SortingColor {
         color "yellow"
       }
       geometry DEF YELLOW_CUBE_BOX Box {
-        size 0.04 0.04 0.04
+        size 0.05 0.05 0.05
       }
     }
   ]
@@ -217,13 +217,13 @@ DEF CUBE_YELLOW Solid {
   }
 }
 DEF CUBE_RED Solid {
-  translation -2.3 1.7 0.02
+  translation -2.3 1.7 0.025
   children [
     Shape {
       appearance SortingColor {
       }
       geometry DEF RED_CUBE_BOX Box {
-        size 0.04 0.04 0.04
+        size 0.05 0.05 0.05
       }
     }
   ]
@@ -235,14 +235,14 @@ DEF CUBE_RED Solid {
   }
 }
 DEF CUBE_GREEN Solid {
-  translation -1.9 1.7 0.02
+  translation -1.9 1.7 0.025
   children [
     Shape {
       appearance SortingColor {
         color "green"
       }
       geometry DEF GREEN_CUBE_BOX Box {
-        size 0.04 0.04 0.04
+        size 0.05 0.05 0.05
       }
     }
   ]
@@ -254,14 +254,14 @@ DEF CUBE_GREEN Solid {
   }
 }
 DEF CUBE_BLUE Solid {
-  translation -1.5 1.7 0.02
+  translation -1.5 1.7 0.025
   children [
     Shape {
       appearance SortingColor {
         color "blue"
       }
       geometry DEF BLUE_CUBE_BOX Box {
-        size 0.04 0.04 0.04
+        size 0.05 0.05 0.05
       }
     }
   ]
