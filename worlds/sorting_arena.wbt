@@ -354,18 +354,18 @@ DEF LOOP_1 Pose {
   ]
 }
 DEF LOOP_2 Pose {
-  translation -2.15 1.35 0.001
+  translation -2.035 1.35 0.001
   children [
     Shape {
       appearance USE BLACK
       geometry Plane {
-        size 1.95 0.05
+        size 2.18 0.05
       }
     }
   ]
 }
 DEF LOOP_3 Pose {
-  translation -1.2 0.05 0.001
+  translation -0.97 0.05 0.001
   children [
     Shape {
       appearance USE BLACK
@@ -381,13 +381,13 @@ DEF LOOP_4 Pose {
     Shape {
       appearance USE BLACK
       geometry Plane {
-        size 2.45 0.05
+        size 1.99 0.05
       }
     }
   ]
 }
 DEF LOOP_5 Pose {
-  translation 1.2 0.05 0.001
+  translation 0.97 0.05 0.001
   children [
     Shape {
       appearance USE BLACK
@@ -398,12 +398,12 @@ DEF LOOP_5 Pose {
   ]
 }
 DEF LOOP_6 Pose {
-  translation 2.15 1.35 0.001
+  translation 2.035 1.35 0.001
   children [
     Shape {
       appearance USE BLACK
       geometry Plane {
-        size 1.95 0.05
+        size 2.18 0.05
       }
     }
   ]
@@ -431,7 +431,7 @@ DEF LOOP_8 Pose {
   ]
 }
 DEF STOP_A Pose {
-  translation -1.2 0 0.002
+  translation -0.97 0.312 0.002
   children [
     Shape {
       appearance DEF PURPLE PBRAppearance {
@@ -446,7 +446,7 @@ DEF STOP_A Pose {
   ]
 }
 DEF STOP_B Pose {
-  translation 1.2 0 0.002
+  translation 0.97 0 0.002
   children [
     Shape {
       appearance USE PURPLE
@@ -457,7 +457,7 @@ DEF STOP_B Pose {
   ]
 }
 DEF A1 Solid {
-  translation -0.66 0.12 0.101
+  translation -0.71 0.216 0.101
   children [
     Shape {
       appearance USE WHITE
@@ -469,7 +469,7 @@ DEF A1 Solid {
   name "A1"
 }
 DEF A2 Solid {
-  translation -0.66 -0.12 0.101
+  translation -0.71 0.096 0.101
   children [
     Shape {
       appearance USE WHITE
@@ -481,7 +481,7 @@ DEF A2 Solid {
   name "A2"
 }
 DEF B1 Solid {
-  translation 0.66 0.12 0.101
+  translation 0.71 0.216 0.101
   children [
     Shape {
       appearance USE WHITE
@@ -493,7 +493,7 @@ DEF B1 Solid {
   name "B1"
 }
 DEF B2 Solid {
-  translation 0.66 -0.12 0.101
+  translation 0.71 0.096 0.101
   children [
     Shape {
       appearance USE WHITE
@@ -516,7 +516,7 @@ DEF PLATFORM_LINE Pose {
   ]
 }
 DEF PLATFORM_STOP_A Pose {
-  translation -0.45 0 0.102
+  translation -0.465 0 0.102
   children [
     Shape {
       appearance USE PURPLE
@@ -527,7 +527,7 @@ DEF PLATFORM_STOP_A Pose {
   ]
 }
 DEF PLATFORM_STOP_B Pose {
-  translation 0.45 0 0.102
+  translation 0.465 0 0.102
   children [
     Shape {
       appearance USE PURPLE
