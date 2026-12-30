@@ -40,8 +40,8 @@ WorldInfo {
 }
 DEF ARENA_VIEW Viewpoint {
   fieldOfView 0.67
-  orientation -0.25491756 0.48969207 0.83379776 1.11623836
-  position -8.45 -12.07 9.55
+  orientation -0.2823267299441834 0.05747469114359155 0.9575950487742576 2.7565368716924947
+  position 4.427813155470029 -2.7793907517231697 3.1992962580590163
   description "Arena from southwest"
   near 0.1
   ambientOcclusionRadius 0
@@ -68,7 +68,7 @@ DEF ARENA_FLOOR Solid {
   children [
     Shape {
       appearance PBRAppearance {
-        baseColor 0.94 0.90 0.81
+        baseColor 0.94 0.9 0.81
         roughness 1
         metalness 0
       }
@@ -85,7 +85,7 @@ DEF WALL_NORTH Solid {
   children [
     Shape {
       appearance DEF WALL_MAT PBRAppearance {
-        baseColor 0.75 0.70 0.62
+        baseColor 0.75 0.7 0.62
         roughness 1
         metalness 0
       }
@@ -184,7 +184,6 @@ DEF MATRIX_BACKING Pose {
   children [
     Shape {
       appearance DEF WHITE PBRAppearance {
-        baseColor 1 1 1
         roughness 1
         metalness 0
       }
@@ -199,6 +198,7 @@ DEF COLOR_MATRIX ColorMatrix {
 }
 DEF CUBE_YELLOW Solid {
   translation -2.7 1.7 0.025
+  rotation -0.5390450946054796 0.8412370415812771 -0.04184048103631692 1.0619867480499435e-16
   children [
     Shape {
       appearance SortingColor {
@@ -215,9 +215,12 @@ DEF CUBE_YELLOW Solid {
     density -1
     mass 0.03
   }
+  linearVelocity 4.185831686794492e-18 3.4756498764137585e-18 1.3229438545702154e-16
+  angularVelocity -3.2526065174565133e-16 -7.395570986446986e-32 2.0318219532027613e-17
 }
 DEF CUBE_RED Solid {
   translation -2.3 1.7 0.025
+  rotation -0.5858985640625858 0.8103661957489009 -0.005431520676028221 1.1399047193768665e-16
   children [
     Shape {
       appearance SortingColor {
@@ -233,9 +236,12 @@ DEF CUBE_RED Solid {
     density -1
     mass 0.03
   }
+  linearVelocity -5.576163771313854e-19 5.409031999502417e-18 1.3232436375055627e-16
+  angularVelocity -3.2526065174565168e-16 1.4791141972893971e-31 3.070637333932682e-17
 }
 DEF CUBE_GREEN Solid {
   translation -1.9 1.7 0.025
+  rotation -0.5581654568621726 0.8297054088491751 0.006344863455239884 1.1499236977502714e-16
   children [
     Shape {
       appearance SortingColor {
@@ -252,9 +258,12 @@ DEF CUBE_GREEN Solid {
     density -1
     mass 0.03
   }
+  linearVelocity 1.9466913967605154e-19 7.807993300777848e-19 1.3240066006309193e-16
+  angularVelocity 1.4791141972893971e-31 -1.0842021724855034e-16 4.308091375649162e-18
 }
 DEF CUBE_BLUE Solid {
   translation -1.5 1.7 0.025
+  rotation -0.5638459087793389 0.8258684193297378 -0.004375512153071066 1.3075513465837148e-16
   children [
     Shape {
       appearance SortingColor {
@@ -271,6 +280,8 @@ DEF CUBE_BLUE Solid {
     density -1
     mass 0.03
   }
+  linearVelocity -7.622263891934853e-18 5.107165050050054e-19 1.3240332847995746e-16
+  angularVelocity 2.281189019332966e-50 -2.1684043449710123e-16 -2.8182954064458687e-17
 }
 DEF ZONE_YELLOW Solid {
   translation 3.3 0.75 0.001
@@ -291,7 +302,6 @@ DEF ZONE_RED Solid {
   children [
     Shape {
       appearance SortingColor {
-        color "red"
       }
       geometry Plane {
         size 0.25 0.25
@@ -328,7 +338,6 @@ DEF ZONE_BLUE Solid {
   ]
   name "ZONE_BLUE"
 }
-# Horizontal runs own the corners. Vertical runs meet their inner edges.
 DEF LOOP_1 Pose {
   translation -3.1 -0.325 0.001
   children [
@@ -529,14 +538,80 @@ DEF PLATFORM_STOP_B Pose {
   ]
 }
 DEF ROBOT_1 Youbot {
-  translation -3.1 -1.65 0.105
-  rotation 0 0 1 1.57079632679
+  translation -3.1000000444036346 -1.6499962140683222 0.1049481938442238
+  rotation -1.8238170056637995e-05 1.781430613476781e-05 0.9999999996750099 1.5707963256684365
   name "robot1"
   controller "<none>"
+  bodySlot [
+    Camera {
+      translation 0 0.15 -0.095
+      rotation 0 1 0 1.57079632679
+      name "ground_color_sensor"
+      fieldOfView 0.8
+      width 8
+      height 8
+      near 0.001
+      far 0.03
+    }
+    Camera {
+      translation 0 0.03 -0.095
+      rotation 0 1 0 1.57079632679
+      name "line_sensor_left"
+      fieldOfView 0.8
+      width 8
+      height 8
+      near 0.001
+      far 0.03
+    }
+    Camera {
+      translation 0 0 -0.095
+      rotation 0 1 0 1.57079632679
+      name "line_sensor_center"
+      fieldOfView 0.8
+      width 8
+      height 8
+      near 0.001
+      far 0.03
+    }
+    Camera {
+      translation 0 -0.03 -0.095
+      rotation 0 1 0 1.57079632679
+      name "line_sensor_right"
+      fieldOfView 0.8
+      width 8
+      height 8
+      near 0.001
+      far 0.03
+    }
+    Camera {
+      translation 0 0.18 -0.08
+      rotation 0 0 1 1.57079632679
+      name "side_color_sensor"
+      fieldOfView 0.24
+      width 16
+      height 16
+      near 0.001
+      far 0.22
+    }
+  ]
 }
 DEF ROBOT_2 Youbot {
-  translation 0 0 0.205
-  rotation 0 0 1 1.57079632679
+  hidden position_0_0 2.1207789042500596e-09
+  hidden position_0_1 -2.1207399328703673e-09
+  hidden position_0_2 -2.121426589951625e-09
+  hidden position_0_3 -2.1206943866115054e-09
+  hidden position_1_0 2.840278482582583e-07
+  hidden rotation_2 0 0 1 2.8429603618888453e-07
+  hidden position_2_0 -2.6755083184438023e-08
+  hidden rotation_3 0 1 0 2.9802322387695313e-08
+  hidden position_3_0 -4.1264176061087574e-08
+  hidden rotation_4 0 1 0 4.2146848510894035e-08
+  hidden position_4_0 -2.3367974222310295e-11
+  hidden position_5_0 -1.2325027739931405e-12
+  hidden position_6_0 1.1329341192499868e-13
+  hidden position_6_1 -1.1416077363449508e-13
+  translation -4.440363405487638e-08 3.7859316763186324e-06 0.2049481938442238
+  rotation -1.823817005665e-05 1.7814306134764154e-05 0.9999999996750099 1.5707963256684414
   name "robot2"
   controller "<none>"
 }
