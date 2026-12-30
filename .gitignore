@@ -21,3 +21,10 @@ build/
 # OS
 .DS_Store
 Thumbs.db
+
+# MY FILES
+learning/
+
+# Each computer has its own
+mode.txt
+runtime.ini
