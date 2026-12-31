@@ -10,12 +10,39 @@ from shared.driving import at_corner, drive_distance, follow_line, stop, turn
 from shared.messages import send_message, wait_message
 
 
+def drive_to_purple_mark():
+    """Follow the line to the next purple mark, and stop with the robot over its middle."""
+    while read_color("line") != "purple":
+        follow_line()
+    stop()
+    drive_distance(settings.HALF_MARK)      # the sensor stopped at the edge of the mark
+
+
+def turn_left_at_corner():
+    """Follow the line to the next corner and turn left there."""
+    while not at_corner():
+        follow_line()
+    stop()
+    turn("left")
+
+
 def run(data):
-    # 1. Follow the line until read_color("line") is "purple", then stop.
-    #    You see the EDGE of the mark. Go to its middle: drive_distance(settings.HALF_MARK)
-    # 2. Put cube 2 on A1, then cube 1 on A2. Fold the arm.
-    # 3. send_message("cubes ready")
-    # 4. Turn left at corner 3 and at corner 4.
-    # 5. Stop at the middle of purple mark 2, then wait_message("delivered")
-    # 6. Take cube 2 from B1, then cube 1 from B2, back to the same plates. Fold the arm.
-    raise NotImplementedError       # delete this line when your code is ready
+    fold_arm()
+
+    # Side A: give the two cubes to Robot 2.
+    drive_to_purple_mark()
+    move_cube("plate2", "A1")
+    move_cube("plate1", "A2")
+    fold_arm()
+    send_message("cubes ready")
+
+    # Drive around the platform to side B, while Robot 2 carries the cubes.
+    turn_left_at_corner()                   # corner 3
+    turn_left_at_corner()                   # corner 4
+    drive_to_purple_mark()
+
+    # Side B: take the two cubes back.
+    wait_message("delivered")
+    move_cube("B1", "plate2")
+    move_cube("B2", "plate1")
+    fold_arm()
