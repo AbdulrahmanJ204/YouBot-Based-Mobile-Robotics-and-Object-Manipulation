@@ -2,7 +2,6 @@
 from controller import Supervisor
 
 import settings
-from todo import todo
 
 robot = Supervisor()
 name = robot.getName()                     # "robot1" or "robot2"
@@ -31,11 +30,11 @@ _cameras = {n: _device(n) for n in _LINE + ("ground_color_sensor", "side_color_s
 for _wheel in _wheels:
     _wheel.setPosition(float("inf"))
     _wheel.setVelocity(0.0)
+for _finger in _fingers:
+    _finger.setAvailableForce(10)          # newtons. With the full 100, the cube jumps out of the hand
 for _sensor in _wheel_sensors + _joint_sensors + _finger_sensors + list(_cameras.values()):
     if _sensor:
         _sensor.enable(STEP)
-_extra_distance = 0.0                      # used only by the fake driving
-after_step = None                          # used only by the fake drive()
 
 
 # ---------------------------------------------------------------- time
@@ -44,8 +43,6 @@ def step():
     """Let the simulation run for one step. Call it in every loop."""
     if robot.step(STEP) == -1:
         raise SystemExit
-    if after_step:
-        after_step()
 
 
 def wait(seconds):
@@ -60,15 +57,17 @@ def log(*words):
 
 # ---------------------------------------------------------------- wheels
 
-@todo
 def drive(forward=0.0, left=0.0, turn=0.0):
-    """MEMBER 2 writes this function.
-    Set the speed: forward and left in m/s, turn in rad/s (positive = to the left).
-    The robot keeps this speed until you call drive() or stop() again.
-
-    Turn the three speeds into 4 wheel speeds, then call _wheels[i].setVelocity(radians per second):
-    _wheels[0] = front right, [1] = front left, [2] = back right, [3] = back left.
-    You need settings.WHEEL_RADIUS, WHEEL_FORWARD and WHEEL_SIDE."""
+    """Set the speed: forward and left in m/s, turn in rad/s (positive = to the left).
+    The robot keeps this speed until you call drive() or stop() again."""
+    # When the robot turns, each wheel must also move around the middle of the robot.
+    around = (settings.WHEEL_FORWARD + settings.WHEEL_SIDE) * turn
+    speeds = (forward + left + around,      # front right
+              forward - left - around,      # front left
+              forward - left + around,      # back right
+              forward + left - around)      # back left
+    for wheel, speed in zip(_wheels, speeds):
+        wheel.setVelocity(speed / settings.WHEEL_RADIUS)      # m/s to radians per second
 
 
 def stop():
@@ -82,12 +81,7 @@ def wheel_angles():
 
 def distance():
     """Metres driven forward since the start. Reverse makes it smaller."""
-    return sum(wheel_angles()) / 4 * settings.WHEEL_RADIUS + _extra_distance
-
-
-def add_fake_distance(metres):
-    global _extra_distance
-    _extra_distance += metres
+    return sum(wheel_angles()) / 4 * settings.WHEEL_RADIUS
 
 
 # ---------------------------------------------------------------- sensors

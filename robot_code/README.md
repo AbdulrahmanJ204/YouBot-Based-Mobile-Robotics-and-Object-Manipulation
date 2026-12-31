@@ -1,43 +1,67 @@
-# How to work on your part
+# How to work on your task
+
+## The team
+
+| Member | Your file in `tasks/` | Your mode | Robot starts at | Robot ends at |
+|---|---|---|---|---|
+| 1 | `read_array.py` | `read_array` | start (corner 8) | corner 1, turned right |
+| 2 | `collect_cubes.py` | `collect_cubes` | corner 1 | corner 2, turned right |
+| 3 | `exchange_cubes.py` | `exchange_cubes` | corner 2 | purple mark 2 |
+| 4 | `deliver_cubes.py` | `deliver_cubes` | purple mark 2 | start (corner 8) |
+| 5 | `carry_cubes.py` | `carry_cubes` | Robot 2, side A | Robot 2, side A |
 
 ## Start
-1. Open `worlds/sorting_arena.wbt` in Webots. For ROS 2, open it with `open_webots.bat`.
-2. In the project folder, make a file `mode.txt` and write one word in it. Reload the world (Ctrl+Shift+R).
+1. In the main project folder make a file `mode.txt` and write your mode in it, for example `collect_cubes`.
+2. Open `worlds/sorting_arena.wbt` in Webots and press Run.
+3. The robot jumps to your start, with the cubes and the colors that you need.
+4. Write `run(data)` in your file. The steps are written there. **Delete the line `raise NotImplementedError`.**
+5. Save, press Ctrl+Shift+R in Webots, and Run. At the end you see `PASS` or `FAIL` and what is wrong.
 
-| Member | Your file | Your mode | Your test |
-|---|---|---|---|
-| 2 | `driving.py` | `driving` | `modes/test_driving.py` |
-| 3 | `arm.py` | `arm` | `modes/test_arm.py` |
-| 4 | `colors.py` | `colors` | `modes/test_colors.py` |
-| 5 | `messages.py` | `messages` | `modes/test_messages.py` |
-| all | | `full` | the whole project |
+For the second trip write `trip2` after the mode: `collect_cubes trip2`. Test both trips.
 
-## Write a function
-Every function in your file has `@todo` above it. It means "not written yet, use the fake one".
-Write your code under the description, then **delete the `@todo` line**. Now your code is used.
-If it does not work yet, put `@todo` back, and the project runs again.
+## The shared functions
 
-Example with one function:
+| Function | What it does |
+|---|---|
+| `follow_line()`, `follow_line(reverse=True)` | ONE small step on the line. Call it in a loop |
+| `at_corner()` | True when the line ends |
+| `stop()` | Stop. Always call it after a `follow_line` or `slide` loop |
+| `turn("left")`, `turn("right")` | Turn 90 degrees. At a corner it first goes to the middle of the corner |
+| `drive_distance(metres)` | Drive straight. Negative = backward |
+| `slide("left")`, `slide("right")` | Robot 2: ONE small step sideways. Call it in a loop |
+| `read_color("floor")`, `("side")`, `("line")` | `"red"`, `"yellow"`, `"green"`, `"blue"`, `"purple"`, `"black"` or `None` |
+| `move_cube("floor", "plate1")` | Take a cube and put it somewhere. True if it worked |
+| `fold_arm()` | Fold the arm. Do it before you drive |
+| `send_message("cubes ready")` | Send a text to the other robot |
+| `wait_message("delivered")` | Wait for a text from the other robot |
+
+Example, drive to the next corner and turn:
 ```python
-def move(distance):
-    """Drive straight for this many metres, then stop. Negative = backward."""
-    start = hardware.distance()
-    ...your code...
+while not at_corner():
+    follow_line()
+stop()
+turn("right")
 ```
 
+## The data
+
+| Name | Example in trip 1 |
+|---|---|
+| `data.trip` | `1` |
+| `data.colors` | the 8 colors of the array. Member 1 fills it |
+| `data.cube1`, `data.cube2` | `"yellow"`, `"green"` |
+| `data.zone1`, `data.zone2` | `"blue"`, `"green"` |
+
+Cube 1 is always on `plate1`, `A2` and `B2`. Cube 2 is always on `plate2`, `A1` and `B1`.
+
 ## Rules
-- Change only your own file. The one exception: Member 2 also writes `drive()` in `hardware.py`.
-- Do not change the name of a function or its inputs: the brains use them.
-- Every loop must call `hardware.step()`, or Webots stops.
-- `hardware.py` has the motors and sensors. `settings.py` has the numbers.
-- Do not use `world.py` in your file. It is only for tests and fakes.
-- Some functions work together, so delete their `@todo` at the same time:
-  `pick` and `put`; `save_tiles`, `forget_tiles` and `make_plan`; all four in `messages.py`.
+- Change only your own file in `tasks/`.
+- Do not use `arena.py` in your task. It is only for the modes.
+- `mode.txt` is only on your computer. Git ignores it.
 
-## ROS 2 (Member 5, and `full` with real messages)
+## The mode `full`: both robots, two trips, with ROS 2
 1. ROS 2 Jazzy must be in `C:\dev\ros2-windows`.
-2. Copy `robot_code/runtime.ini.example` to `controllers/robot1/runtime.ini` and to
-   `controllers/robot2/runtime.ini`.
-3. Open Webots with `open_webots.bat`.
+2. Copy `robot_code/runtime.ini.example` to `controllers/robot1/runtime.ini` and `controllers/robot2/runtime.ini`.
+3. Write `full` in `mode.txt` and open the project with `open_webots.bat`.
 
-Without ROS 2, do not make `runtime.ini`. Everything still runs, with fake messages.
+A task that is not written yet is skipped: the robot and the cubes jump to its end. So `full` always runs.
