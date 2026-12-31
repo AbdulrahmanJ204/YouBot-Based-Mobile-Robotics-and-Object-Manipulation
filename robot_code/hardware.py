@@ -56,22 +56,40 @@ def log(*words):
 
 
 # ---------------------------------------------------------------- wheels
+# All speeds here are wheel speeds in radians per second.
 
-def drive(forward=0.0, left=0.0, turn=0.0):
-    """Set the speed: forward and left in m/s, turn in rad/s (positive = to the left).
-    The robot keeps this speed until you call drive() or stop() again."""
-    # When the robot turns, each wheel must also move around the middle of the robot.
-    around = (settings.WHEEL_FORWARD + settings.WHEEL_SIDE) * turn
-    speeds = (forward + left + around,      # front right
-              forward - left - around,      # front left
-              forward - left + around,      # back right
-              forward + left - around)      # back left
-    for wheel, speed in zip(_wheels, speeds):
-        wheel.setVelocity(speed / settings.WHEEL_RADIUS)      # m/s to radians per second
+def set_motors_velocity(wheel1_v, wheel2_v, wheel3_v, wheel4_v):
+    """Front right, front left, back right, back left."""
+    for wheel, velocity in zip(_wheels, (wheel1_v, wheel2_v, wheel3_v, wheel4_v)):
+        wheel.setVelocity(velocity)
+
+
+def move_forward(velocity):
+    set_motors_velocity(velocity, velocity, velocity, velocity)
+
+
+def move_backward(velocity):
+    set_motors_velocity(-velocity, -velocity, -velocity, -velocity)
+
+
+def move_left(velocity):
+    set_motors_velocity(velocity, -velocity, -velocity, velocity)
+
+
+def move_right(velocity):
+    set_motors_velocity(-velocity, velocity, velocity, -velocity)
+
+
+def turn_cw(velocity):
+    set_motors_velocity(-velocity, velocity, -velocity, velocity)
+
+
+def turn_ccw(velocity):
+    set_motors_velocity(velocity, -velocity, velocity, -velocity)
 
 
 def stop():
-    drive(0, 0, 0)
+    set_motors_velocity(0, 0, 0, 0)
 
 
 def wheel_angles():
