@@ -17,4 +17,27 @@ def run(data):
     # 4. Put cube 1 on B2, then cube 2 on B1. Fold the arm.
     # 5. send_message("delivered")
     # 6. slide("left") back to side A in the same way.
-    raise NotImplementedError       # delete this line when your code is ready
+    
+    fold_arm()
+    wait_message('cubes ready')
+    move_cube("A1" , "plate2")
+    move_cube("A2" , "plate1")
+    fold_arm()
+    while read_color("line") == "purple":
+        slide("right")
+    while read_color("line") != "purple":
+        slide("right")
+    stop()
+    
+    move_cube( "plate1","B2")
+    move_cube( "plate2","B1")
+    fold_arm()
+    
+    send_message('delivered')
+    while read_color("line") == "purple":
+        slide("left")
+    while read_color("line") != "purple":
+        slide("left")
+    stop()
+    
+    
