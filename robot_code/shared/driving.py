@@ -11,32 +11,30 @@ import math
 import hardware
 import settings
 
-# Speeds are wheel speeds in radians per second (like in the omni wheels controller).
+
 LINE_SPEED = 6.0
 SLIDE_SPEED = 4.0
-SPEED_UP = 20.0           # rad/s per second: start slowly, so the cubes on the plate do not slide
-DRIVE_SPEED = 1.6         # when we drive a known distance
+SPEED_UP = 20.0           
+DRIVE_SPEED = 1.6         
 TURN_SPEED = 4.0
 
-HALF_LINE = 0.025         # half the width of the black line
-LATE = 0.004              # the robot sees things this many metres late
+HALF_LINE = 0.025         
+LATE = 0.004              
 
-# Weights of the 3 line sensors.  Robot 1: [left, center, right].  Robot 2: [front, center, rear].
+
 WEIGHTS = [-1000, 0, 1000]
 
-# PID factors.  steering is from -100 (turn left) to 100 (turn right), like in the e-puck.
 KP = 0.01
 KD = 0.5
 KI = 0
 
-_last_error = 0           # the last error, used by the PID
-_integral = 0             # the sum of the errors, used by the PID
-_speed = 0.0              # the speed in the last step
-_direction = 0            # the last step on the line: 1 = forward, -1 = reverse, 0 = none
-_corner = None            # hardware.distance() at the middle of the corner we are at
+_last_error = 0           
+_integral = 0             
+_speed = 0.0              
+_direction = 0            
+_corner = None            
 
 
-# ---------------------------------------------------------------- the sensors
 
 def get_line_state():
     """1 = black line (or purple mark), 0 = floor. One value for each sensor."""
@@ -57,7 +55,6 @@ def get_sensors_value():
     return value / active_count
 
 
-# ---------------------------------------------------------------- steering and PID
 
 def range_conversion(s_start, s_end, d_start, d_end, value):
     """Maps a value from one range to another."""
@@ -75,7 +72,6 @@ def run_motors_stearing(stearing, velocity):
                       else range_conversion(0, 100, velocity, -velocity, stearing))
     left_velocity = (velocity if stearing > 0
                      else range_conversion(0, -100, velocity, -velocity, stearing))
-    # The KUKA has 4 wheels: the two right wheels are the same, and the two left wheels.
     hardware.set_motors_velocity(right_velocity, left_velocity, right_velocity, left_velocity)
 
 
@@ -102,14 +98,11 @@ def _speed_up(limit):
     return _speed
 
 
-# ---------------------------------------------------------------- following the line
 
 def follow_line(reverse=False):
-    """Drive one small step on the line, forward or in reverse."""
     global _direction
     _direction = -1 if reverse else 1
     steering = pid_step()
-    # With a negative velocity the robot also turns to the other side, as it must in reverse.
     run_motors_stearing(steering, _speed_up(LINE_SPEED) * _direction)
     hardware.step()
 
