@@ -18,4 +18,29 @@ def run(data):
     # 4. Turn left at corner 3 and at corner 4.
     # 5. Stop at the middle of purple mark 2, then wait_message("delivered")
     # 6. Take cube 2 from B1, then cube 1 from B2, back to the same plates. Fold the arm.
-    raise NotImplementedError       # delete this line when your code is ready
+    while read_color('line') != 'purple':
+        follow_line()
+    stop()
+    drive_distance(settings.HALF_MARK)
+    move_cube('plate2' , 'A1')    
+    move_cube('plate1' , 'A2')   
+    send_message("cubes ready")
+    fold_arm()
+    while not at_corner():
+        follow_line()
+    stop()
+    turn('left')
+    while not at_corner():
+        follow_line()
+    stop()
+    turn('left')
+    while read_color('line') != 'purple':
+            follow_line()
+    stop()
+    drive_distance(settings.HALF_MARK)
+    wait_message('delivered')
+    move_cube('B1','plate2')
+    move_cube('B2','plate1')
+    fold_arm()
+             
+    # raise NotImplementedError       # delete this line when your code is ready

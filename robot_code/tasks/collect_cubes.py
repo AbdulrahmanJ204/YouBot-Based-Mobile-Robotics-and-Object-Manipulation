@@ -22,4 +22,26 @@ def run(data):
     #    If you passed it, go back with follow_line(reverse=True). Count the cubes you see:
     #    after the last one there are no more cubes in this direction.
     # 5. At corner 2 turn right.
-    raise NotImplementedError       # delete this line when your code is ready
+    second_cube_seen = False
+    while read_color("side") != data.cube1:
+        cur_color = read_color("side")
+        if cur_color == data.cube2:
+            second_cube_seen = True
+        follow_line()
+    stop()    
+    drive_distance(settings.HALF_CUBE - settings.ARM_FORWARD)
+    move_cube('floor', 'plate1')
+    fold_arm()
+
+    while read_color('side') != data.cube2:
+        follow_line(reverse=second_cube_seen)
+    stop()
+    drive_distance((-settings.HALF_CUBE if second_cube_seen else settings.HALF_CUBE) - settings.ARM_FORWARD)
+    move_cube('floor', 'plate2')
+    fold_arm()
+    while not at_corner():
+        follow_line()
+    stop()
+    turn('right')    
+        
+    # raise NotImplementedError       # delete this line when your code is ready

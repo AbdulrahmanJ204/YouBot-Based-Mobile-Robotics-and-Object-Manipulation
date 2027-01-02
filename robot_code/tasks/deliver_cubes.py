@@ -22,4 +22,40 @@ def run(data):
     # 5. The same for cube 2 and data.zone2. If its zone is behind you, use
     #    follow_line(reverse=True). You can count the zones, like Member 2 counts the cubes.
     # 6. Turn right at corner 7 and at corner 8.
-    raise NotImplementedError       # delete this line when your code is ready
+    while not at_corner():
+        follow_line()
+    stop()
+    turn('right')
+    
+    while not at_corner():
+        follow_line()
+    stop()
+    turn('right')
+    
+    second_zone_seen = False
+    while read_color("floor") != data.zone1:
+        cur_color = read_color("floor")
+        if cur_color == data.zone2:
+            second_zone_seen = True
+        follow_line()
+    stop()    
+    drive_distance(settings.HALF_ZONE - settings.ARM_FORWARD)
+    move_cube('plate1', 'zone')
+    fold_arm()
+
+    while read_color('floor') != data.zone2:
+        follow_line(reverse=second_zone_seen)
+    stop()
+    drive_distance((-settings.HALF_ZONE if second_zone_seen else settings.HALF_ZONE) - settings.ARM_FORWARD)
+    move_cube('plate2', 'zone')
+    fold_arm()
+    while not at_corner():
+        follow_line()
+    stop()
+    turn('right')
+    while not at_corner():
+        follow_line()
+    stop()
+    turn('right')
+        
+    # raise NotImplementedError       # delete this line when your code is ready
